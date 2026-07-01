@@ -22,7 +22,7 @@ try:
 except ImportError:
     MiddlewareMixin = object
 
-UNSET = MiddlewareMixin()
+UNSET = MiddlewareMixin(get_response=lambda: None)
 
 
 class SubdomainMiddleware(MiddlewareMixin):
